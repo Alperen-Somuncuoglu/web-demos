@@ -13,11 +13,12 @@ body{margin:0;font-family:Figtree,system-ui,sans-serif;background:#fff;color:#16
 .wrap{max-width:960px;margin:0 auto;padding:72px 24px}
 h1{font-size:clamp(36px,5vw,56px);line-height:1.05;margin:0 0 16px;letter-spacing:-.02em}
 p.lead{color:#52606D;max-width:34em;margin:0 0 48px}
-a.demo{display:grid;grid-template-columns:14px 1fr auto;gap:20px;align-items:center;padding:26px 0;border-top:1px solid #E1E6EB;text-decoration:none;color:inherit}
+a.demo{display:grid;grid-template-columns:200px 1fr auto;gap:20px;align-items:center;padding:26px 0;border-top:1px solid #E1E6EB;text-decoration:none;color:inherit}
 a.demo:last-of-type{border-bottom:1px solid #E1E6EB}
 a.demo:hover h2{text-decoration:underline;text-underline-offset:5px}
 a.demo:focus-visible{outline:3px solid #3A3DFF;outline-offset:4px}
-.sw{width:14px;height:56px;border-radius:7px}
+.sw{width:200px;height:120px;border-radius:10px;object-fit:cover;display:block}
+@media(max-width:640px){a.demo{grid-template-columns:1fr}.sw{width:100%;height:180px}}
 h2{margin:0;font-size:24px}
 a.demo p{margin:2px 0 0;color:#52606D;font-size:16px}
 .open{font-weight:600;white-space:nowrap}
@@ -28,9 +29,9 @@ footer{margin-top:48px;color:#52606D;font-size:15px}
 <div class="wrap">
   <h1>Website demos</h1>
   <p class="lead">Three sample sites built by Alperen Somuncuoğlu to show different styles for different kinds of business. All three are responsive, fast and hand-coded. The businesses are fictional.</p>
-  <a class="demo" href="restaurant.html"><span class="sw" style="background:#1D4F91"></span><div><h2>Kılçık Meyhane</h2><p>Restaurant site with a tabbed menu and table booking form</p></div><span class="open">Open demo</span></a>
-  <a class="demo" href="saas.html"><span class="sw" style="background:#3A3DFF"></span><div><h2>Paperplane</h2><p>Startup landing page with a live product demo and pricing toggle</p></div><span class="open">Open demo</span></a>
-  <a class="demo" href="dental.html"><span class="sw" style="background:#0F4C5C"></span><div><h2>Molar &amp; Co.</h2><p>Dental clinic site with an interactive appointment picker</p></div><span class="open">Open demo</span></a>
+  <a class="demo" href="restaurant.html"><img class="sw" src="https://images.unsplash.com/photo-1556814901-18c866c057da?auto=format&fit=crop&w=500&q=70" alt=""><div><h2>Kılçık Meyhane</h2><p>Restaurant site with a tabbed menu and table booking form</p></div><span class="open">Open demo</span></a>
+  <a class="demo" href="saas.html"><img class="sw" src="https://images.unsplash.com/photo-1622151834677-70f982c9adef?auto=format&fit=crop&w=500&q=70" alt=""><div><h2>Paperplane</h2><p>Startup landing page with a live product demo and pricing toggle</p></div><span class="open">Open demo</span></a>
+  <a class="demo" href="dental.html"><img class="sw" src="https://images.unsplash.com/photo-1777331903190-341a3dd0441b?auto=format&fit=crop&w=500&q=70" alt=""><div><h2>Molar &amp; Co.</h2><p>Dental clinic site with an interactive appointment picker</p></div><span class="open">Open demo</span></a>
   <footer>Need a site like these? Find me on Fiverr as alperensmncl.</footer>
 </div>
 </body>
