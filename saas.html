@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paperplane | Invoices that chase themselves</title>
+<meta name="description" content="Demo landing page for a fictional invoicing app for freelancers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F5F7FA;--ink:#1B1F3B;--blue:#3A3DFF;--mint:#12B886;--amber:#FFB020;--muted:#5B6280;--line:#DCE1EC}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Bricolage Grotesque",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:18px;line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;padding-top:22px;padding-bottom:22px}
+.logo{font-weight:800;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo svg{width:30px;height:30px}
+.top nav{display:flex;gap:28px;align-items:center}
+.top nav a{text-decoration:none;color:var(--muted);font-weight:600}
+.top nav a:hover{color:var(--ink)}
+.top nav a.btn,.top nav a.btn:hover{color:#fff}
+.btn{display:inline-block;background:var(--blue);color:#fff;font:inherit;font-weight:600;padding:14px 24px;border-radius:12px;text-decoration:none;border:0;cursor:pointer}
+.btn:hover{background:#2c2fe6}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.small{padding:10px 18px}
+
+/* hero */
+.hero{padding:56px 0 96px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(46px,6.4vw,84px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 24px}
+.hero p.lead{font-size:21px;color:var(--muted);max-width:30em;margin:0 0 32px}
+.cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.small-print{font-size:15px;color:var(--muted);margin-top:16px}
+
+/* live invoice */
+.stage{position:relative}
+.invoice{background:#fff;border-radius:20px;padding:30px;box-shadow:0 30px 60px -30px rgba(27,31,59,.35),0 0 0 1px var(--line);position:relative;z-index:1}
+.inv-top{display:flex;justify-content:space-between;align-items:start;margin-bottom:22px}
+.inv-top h2{margin:0;font-size:22px}
+.inv-top small{color:var(--muted);font-size:15px}
+.status{font-weight:600;font-size:15px;padding:6px 12px;border-radius:999px;background:#EEF0FF;color:var(--blue);transition:background .4s,color .4s}
+.status.viewed{background:#FFF4DB;color:#8a5a00}
+.status.paid{background:#DCF7EC;color:#08724f}
+.lines{border-top:1px solid var(--line)}
+.lines div{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line);font-size:16px}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:18px}
+.total strong{font-size:34px;letter-spacing:-.02em}
+.timeline{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.timeline li{display:flex;gap:12px;align-items:center;font-size:15px;color:#A0A6BD;transition:color .4s}
+.timeline li::before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid currentColor;flex:none;transition:background .4s}
+.timeline li.done{color:var(--ink)}
+.timeline li.done::before{background:var(--mint);border-color:var(--mint)}
+.plane{position:absolute;right:-30px;top:-52px;width:78px;z-index:2;transform:rotate(-8deg)}
+.replay{margin-top:14px;background:none;border:0;color:var(--muted);font:inherit;font-size:15px;text-decoration:underline;cursor:pointer;padding:0}
+
+/* logos strip */
+.used{border-block:1px solid var(--line);padding:26px 0}
+.used .wrap{display:flex;gap:40px;align-items:center;flex-wrap:wrap;color:var(--muted);font-weight:600}
+.used span.l{font-size:20px;color:#8D93AD;letter-spacing:-.01em}
+
+/* steps (a real sequence) */
+.how{padding:110px 0}
+.how h2,.pricing h2,.faq h2{font-size:clamp(36px,4.6vw,56px);letter-spacing:-.03em;line-height:1.02;margin:0 0 48px;max-width:16em}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:s}
+.step{padding:0 32px 0 0;border-left:2px solid var(--ink);padding-left:24px}
+.step b{display:block;font-size:64px;line-height:1;font-weight:800;color:var(--blue);letter-spacing:-.04em;margin-bottom:16px}
+.step h3{margin:0 0 8px;font-size:23px}
+.step p{margin:0;color:var(--muted)}
+
+/* big statement */
+.stat{background:var(--ink);color:#fff;padding:100px 0}
+.stat .wrap{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.stat .n{font-size:clamp(90px,15vw,200px);font-weight:800;line-height:.85;letter-spacing:-.05em;color:var(--amber)}
+.stat p{font-size:clamp(22px,2.4vw,30px);line-height:1.3;margin:0;max-width:22em}
+.stat p small{display:block;font-size:16px;color:#A0A6BD;margin-top:14px}
+
+/* pricing */
+.pricing{padding:110px 0}
+.toggle{display:inline-flex;background:#fff;box-shadow:0 0 0 1px var(--line);border-radius:12px;padding:4px;margin-bottom:32px}
+.toggle button{font:inherit;font-weight:600;border:0;background:transparent;padding:10px 18px;border-radius:9px;cursor:pointer;color:var(--muted)}
+.toggle button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.plans{display:grid;grid-template-columns:1fr 1.15fr;gap:24px;align-items:stretch}
+.plan{background:#fff;border-radius:20px;padding:36px;box-shadow:0 0 0 1px var(--line)}
+.plan.pro{background:var(--blue);color:#fff;box-shadow:none}
+.plan h3{margin:0 0 6px;font-size:24px}
+.plan .price{font-size:58px;font-weight:800;letter-spacing:-.04em;margin:16px 0 4px}
+.plan .price small{font-size:18px;font-weight:400;letter-spacing:0;opacity:.75}
+.plan ul{padding:0;margin:24px 0 28px;list-style:none;display:grid;gap:10px}
+.plan li{padding-left:28px;position:relative}
+.plan li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:3px solid var(--mint);border-bottom:3px solid var(--mint);transform:rotate(-45deg)}
+.plan.pro li::before{border-color:#fff}
+.plan.pro .btn{background:#fff;color:var(--blue)}
+.plan .note{opacity:.8;font-size:15px}
+
+/* faq */
+.faq{padding:0 0 110px}
+details{border-bottom:1px solid var(--line);padding:20px 0}
+summary{font-size:21px;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:28px;line-height:1;color:var(--blue)}
+details[open] summary::after{content:"−"}
+details p{color:var(--muted);margin:12px 0 0;max-width:60ch}
+
+.final{background:var(--blue);color:#fff;padding:90px 0;text-align:center}
+.final h2{font-size:clamp(38px,5vw,64px);letter-spacing:-.03em;margin:0 0 28px;line-height:1}
+.final .btn{background:#fff;color:var(--blue)}
+footer{padding:36px 0;color:var(--muted);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .hero .wrap,.stat .wrap,.plans{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:40px}
+  .top nav a:not(.btn){display:none}
+  .plane{right:0}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="Paperplane home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 29 4l-6 24-8-7-4 6v-8L25 8 9 18z" fill="#3A3DFF"/></svg>Paperplane
+    </a>
+    <nav aria-label="Main">
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Questions</a>
+      <a class="btn small" href="#pricing">Start free</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Invoices that chase themselves.</h1>
+      <p class="lead">Paperplane sends your invoice, notices when the client opens it, and follows up politely until it's paid. You get back to the work you actually enjoy.</p>
+      <div class="cta">
+        <a class="btn" href="#pricing">Start free for 14 days</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <p class="small-print">No card needed. Works with Stripe, Wise and bank transfers.</p>
+    </div>
+    <div class="stage">
+      <svg class="plane" viewBox="0 0 32 32" aria-hidden="true"><path d="M3 15 29 4l-6 24-8-7-4 6v-8L25 8 9 18z" fill="#FFB020"/></svg>
+      <div class="invoice" aria-live="polite">
+        <div class="inv-top">
+          <div><h2>Invoice #0142</h2><small>To Northwind Studio · Due 14 Dec</small></div>
+          <span class="status" id="status">Sent</span>
+        </div>
+        <div class="lines">
+          <div><span>Website redesign</span><span>$1,800.00</span></div>
+          <div><span>Copywriting, 6 pages</span><span>$540.00</span></div>
+          <div><span>Hosting setup</span><span>$120.00</span></div>
+        </div>
+        <div class="total"><span>Total</span><strong>$2,460.00</strong></div>
+        <ol class="timeline" id="tl">
+          <li>Sent to anna@northwind.studio</li>
+          <li>Opened by Anna, 2 hours later</li>
+          <li>Friendly reminder sent on the due date</li>
+          <li>Paid by card. $2,460.00 is on its way to you</li>
+        </ol>
+        <button class="replay" id="replay" type="button">Play again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="used" aria-label="Customers">
+  <div class="wrap">
+    <span>Used by 4,000+ freelancers and small studios</span>
+    <span class="l">Northwind</span><span class="l">Halcyon Labs</span><span class="l">Pixel &amp; Pine</span><span class="l">Oddly Studio</span>
+  </div>
+</section>
+
+<section class="how" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <h2 id="how-h">Three steps, then you can forget about it.</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Create the invoice</h3><p>Pick a client, add your hours or line items, and Paperplane fills in tax, currency and payment details for you.</p></div>
+      <div class="step"><b>2</b><h3>Send it once</h3><p>Your client gets a clean payment page with card, Apple Pay and bank transfer options. You see the moment they open it.</p></div>
+      <div class="step"><b>3</b><h3>Let it follow up</h3><p>If the due date passes, Paperplane sends friendly reminders in your tone of voice. It stops the second the money arrives.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="stat" aria-label="Results">
+  <div class="wrap">
+    <div class="n">9 days</div>
+    <p>faster, on average, than before our users switched to Paperplane.<small>Based on the median payment time of 1,200 freelancers in their first three months.</small></p>
+  </div>
+</section>
+
+<section class="pricing" id="pricing" aria-labelledby="price-h">
+  <div class="wrap">
+    <h2 id="price-h">Simple pricing. Cancel any time.</h2>
+    <div class="toggle" role="group" aria-label="Billing period">
+      <button type="button" aria-pressed="true" data-b="m">Monthly</button>
+      <button type="button" aria-pressed="false" data-b="y">Yearly, 2 months free</button>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3>Solo</h3><div>For freelancers just getting started</div>
+        <div class="price" data-m="$0" data-y="$0">$0 <small>/ month</small></div>
+        <ul><li>5 invoices a month</li><li>Card and bank transfer payments</li><li>Open tracking</li></ul>
+        <a class="btn ghost" href="#">Start free</a>
+      </div>
+      <div class="plan pro">
+        <h3>Studio</h3><div>For freelancers and teams with steady work</div>
+        <div class="price" data-m="$12" data-y="$10">$12 <small>/ month</small></div>
+        <ul><li>Unlimited invoices and clients</li><li>Automatic reminders in your voice</li><li>Recurring invoices and retainers</li><li>Your logo, colours and domain</li></ul>
+        <a class="btn" href="#">Try Studio free for 14 days</a>
+        <p class="note">Billed <span id="billed">monthly</span>. Prices in USD, excluding VAT.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <h2 id="faq-h">Questions people ask</h2>
+    <details><summary>Will reminders annoy my clients?</summary><p>You choose the tone and timing. Most users send one reminder on the due date and one a week later. Clients see a short, polite message with a pay button, not a debt collector.</p></details>
+    <details><summary>Which currencies can I invoice in?</summary><p>Any of 135 currencies. Paperplane shows the client the amount in their currency and pays you out in yours.</p></details>
+    <details><summary>Does Paperplane take a cut of my payments?</summary><p>No. You only pay your plan and the standard card processing fee from Stripe. Bank transfers are free.</p></details>
+    <details><summary>Can I import my existing clients?</summary><p>Yes. Upload a spreadsheet or connect your old invoicing tool, and your clients and past invoices come across in a few minutes.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Send your next invoice with Paperplane.</h2>
+    <a class="btn" href="#pricing">Start free for 14 days</a>
+  </div>
+</section>
+</main>
+<footer><div class="wrap"><span>© 2026 Paperplane</span><span>Demo website. Paperplane is a fictional product.</span></div></footer>
+
+<script>
+const steps=[...document.querySelectorAll('#tl li')],st=document.getElementById('status');
+const labels=[['Sent',''],['Viewed','viewed'],['Reminder sent','viewed'],['Paid','paid']];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let timers=[];
+function play(){
+  timers.forEach(clearTimeout);timers=[];
+  steps.forEach(s=>s.classList.remove('done'));
+  const go=i=>{steps[i].classList.add('done');st.textContent=labels[i][0];st.className='status '+labels[i][1]};
+  if(reduce){steps.forEach((_,i)=>go(i));return}
+  steps.forEach((_,i)=>timers.push(setTimeout(()=>go(i),400+i*1300)));
+}
+play();document.getElementById('replay').addEventListener('click',play);
+document.querySelectorAll('.toggle button').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.toggle button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  const k=b.dataset.b;
+  document.querySelectorAll('.price').forEach(p=>{p.firstChild.textContent=p.dataset[k]+' '});
+  document.getElementById('billed').textContent=k==='y'?'yearly':'monthly';
+}));
+</script>
+</body>
+</html>
